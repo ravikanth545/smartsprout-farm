@@ -8,6 +8,13 @@
       "when": 1796451258251,
       "tag": "0000_create_farms",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796458585915,
+      "tag": "0001_farmer_profiles",
+      "breakpoints": true
     }
   ]
 }

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep farmer content under the authenticated route layout and persist user-owned farm records through Cloud RLS; this prevents cross-farmer access.
+- Keep agronomic calculations in client-safe agriculture modules with concrete tests; this makes estimates reproducible rather than model-generated.
+- The twin uses a Richards-equation numerical reference, not a trained PINN; label the distinction until validated training artifacts exist.
+- Keep AI answer generation on the server using the Gateway SDK and validate each caller; never expose keys to the browser.

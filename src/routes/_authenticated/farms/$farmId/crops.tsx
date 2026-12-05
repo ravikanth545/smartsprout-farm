@@ -1,0 +1,21 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Check, Droplets, Clock, ArrowLeft, ArrowRight } from "lucide-react";
+import { useLang } from "@/lib/i18n";
+import { recommend, inr } from "@/lib/agri/engine";
+import { useFarmPage } from "@/components/app/useFarmPage";
+import { useSaveFarm } from "@/hooks/use-farms";
+import { Page, Card, EstimateTag, NavButtons } from "@/components/app/Page";
+import { FarmMissing, Loading } from "@/components/app/States";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+export const Route = createFileRoute("/_authenticated/farms/$farmId/crops")({ head: () => ({ meta: [{ title: "Crop advice — RAITHU MITRA" }, { name: "description", content: "Compare suitable crops, water requirements and estimated costs for your farm." }, { property: "og:title", content: "Crop advice — RAITHU MITRA" }, { property: "og:description", content: "Compare suitable crops for your farm." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Crops });
+function Crops() {
+ const { farmId } = Route.useParams(); const { farm, isLoading } = useFarmPage(farmId); const { lang, l, t } = useLang(); const te = lang === "te"; const save = useSaveFarm(); const nav = useNavigate();
+ if (isLoading) return <Loading />; if (!farm) return <FarmMissing />;
+ const choices = recommend(farm.details);
+ return <Page title={te ? "మీ పొలానికి పంట సలహా" : "Crop advice for your farm"} subtitle={te ? "నమూనా డేటా ఆధారంగా అంచనాలు — విత్తే ముందు వ్యవసాయ అధికారితో సరిచూడండి." : "Estimates using sample data — confirm with your agriculture officer before sowing."} step={{ n:2, farmId }}>
+ <div className="grid gap-4 lg:grid-cols-3">{choices.map((r,i) => <Card key={r.crop.id} className={farm.crop_id === r.crop.id ? "border-primary ring-1 ring-primary" : ""}><div className="mb-4 flex items-center justify-between"><span className="text-xs font-semibold uppercase text-primary">{i === 0 ? (te ? "మొదటి సూచన" : "Top suggestion") : `#${i+1}`}</span><EstimateTag /></div><div className="flex h-28 items-center justify-center rounded-lg bg-secondary text-6xl" aria-hidden="true">{r.crop.emoji}</div><h2 className="mt-4 text-xl font-bold">{l(r.crop.name)}</h2><p className="mt-2 text-sm text-muted-foreground">{l(r.crop.why)}</p><ul className="my-4 space-y-2">{r.reasons.map(x => <li key={x.en} className="flex gap-2 text-sm"><Check className="h-4 w-4 shrink-0 text-success" />{l(x)}</li>)}</ul><div className="grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm"><div><Clock className="mr-1 inline h-4 w-4 text-muted-foreground" />{r.crop.weeks} {te ? "వారాలు" : "weeks"}</div><div><Droplets className="mr-1 inline h-4 w-4 text-water" />{t(r.crop.water)} {te ? "నీరు" : "water"}</div><div className="col-span-2"><p className="text-xs text-muted-foreground">{te ? "అంచనా ఖర్చు" : "Estimated cost"}</p><strong className="text-xl">{inr(r.cost)}</strong><span className={`ml-2 text-xs ${r.cost > farm.details.budget ? "text-destructive" : "text-success"}`}>{r.cost > farm.details.budget ? (te ? "బడ్జెట్ మించుతుంది" : "Over budget") : (te ? "బడ్జెట్‌లో" : "Within budget")}</span></div></div><Button className="mt-5 w-full" disabled={save.isPending} onClick={() => save.mutate({ id:farmId, patch:{ crop_id:r.crop.id, start_date:farm.start_date ?? new Date().toISOString().slice(0,10) } },{ onSuccess:()=>nav({ to:"/farms/$farmId/resources",params:{farmId} }),onError:()=>toast.error(te ? "సేవ్ కాలేదు" : "Couldn't select crop") })}>{farm.crop_id === r.crop.id ? <Check className="h-4 w-4" /> : null}{farm.crop_id === r.crop.id ? (te ? "ఎంచుకున్న పంట" : "Selected crop") : (te ? "ఈ పంట ఎంచుకోండి" : "Select this crop")}</Button></Card>)}</div>
+ {!choices.length && <p className="py-12 text-center">{te ? "మీ వివరాలకు సరిపోయే పంటలు లేవు. వివరాలు సవరించండి." : "No crops match these conditions. Review your farm details with an agriculture officer."}</p>}
+ <NavButtons back={<Button asChild variant="outline"><Link to="/farms/$farmId/details" params={{farmId}}><ArrowLeft className="h-4 w-4" />{t("back")}</Link></Button>} next={farm.crop_id ? <Button asChild><Link to="/farms/$farmId/resources" params={{farmId}}>{t("next")}<ArrowRight className="h-4 w-4" /></Link></Button>:undefined} />
+ </Page>;
+}

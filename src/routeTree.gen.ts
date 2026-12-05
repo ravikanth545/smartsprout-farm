@@ -13,9 +13,18 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedFarmsIndexRouteImport } from './routes/_authenticated/farms/index'
 import { Route as AuthenticatedFarmsNewRouteImport } from './routes/_authenticated/farms/new'
+import { Route as AuthenticatedFarmsFarmIdCropsRouteImport } from './routes/_authenticated/farms/$farmId/crops'
 import { Route as AuthenticatedFarmsFarmIdDetailsRouteImport } from './routes/_authenticated/farms/$farmId/details'
+import { Route as AuthenticatedFarmsFarmIdDiseaseRouteImport } from './routes/_authenticated/farms/$farmId/disease'
+import { Route as AuthenticatedFarmsFarmIdReportRouteImport } from './routes/_authenticated/farms/$farmId/report'
+import { Route as AuthenticatedFarmsFarmIdResourcesRouteImport } from './routes/_authenticated/farms/$farmId/resources'
+import { Route as AuthenticatedFarmsFarmIdTwinRouteImport } from './routes/_authenticated/farms/$farmId/twin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,20 +45,70 @@ const HelpRoute = HelpRouteImport.update({
   path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAssistantRoute = AuthenticatedAssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedFarmsIndexRoute = AuthenticatedFarmsIndexRouteImport.update({
+  id: '/farms/',
+  path: '/farms/',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedFarmsNewRoute = AuthenticatedFarmsNewRouteImport.update({
   id: '/farms/new',
   path: '/farms/new',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedFarmsFarmIdCropsRoute =
+  AuthenticatedFarmsFarmIdCropsRouteImport.update({
+    id: '/farms/$farmId/crops',
+    path: '/farms/$farmId/crops',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedFarmsFarmIdDetailsRoute =
   AuthenticatedFarmsFarmIdDetailsRouteImport.update({
     id: '/farms/$farmId/details',
     path: '/farms/$farmId/details',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFarmsFarmIdDiseaseRoute =
+  AuthenticatedFarmsFarmIdDiseaseRouteImport.update({
+    id: '/farms/$farmId/disease',
+    path: '/farms/$farmId/disease',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFarmsFarmIdReportRoute =
+  AuthenticatedFarmsFarmIdReportRouteImport.update({
+    id: '/farms/$farmId/report',
+    path: '/farms/$farmId/report',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFarmsFarmIdResourcesRoute =
+  AuthenticatedFarmsFarmIdResourcesRouteImport.update({
+    id: '/farms/$farmId/resources',
+    path: '/farms/$farmId/resources',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFarmsFarmIdTwinRoute =
+  AuthenticatedFarmsFarmIdTwinRouteImport.update({
+    id: '/farms/$farmId/twin',
+    path: '/farms/$farmId/twin',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 
@@ -57,17 +116,35 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/help': typeof HelpRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/api/chat': typeof ApiChatRoute
   '/farms/new': typeof AuthenticatedFarmsNewRoute
+  '/farms/': typeof AuthenticatedFarmsIndexRoute
+  '/farms/$farmId/crops': typeof AuthenticatedFarmsFarmIdCropsRoute
   '/farms/$farmId/details': typeof AuthenticatedFarmsFarmIdDetailsRoute
+  '/farms/$farmId/disease': typeof AuthenticatedFarmsFarmIdDiseaseRoute
+  '/farms/$farmId/report': typeof AuthenticatedFarmsFarmIdReportRoute
+  '/farms/$farmId/resources': typeof AuthenticatedFarmsFarmIdResourcesRoute
+  '/farms/$farmId/twin': typeof AuthenticatedFarmsFarmIdTwinRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/help': typeof HelpRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/api/chat': typeof ApiChatRoute
   '/farms/new': typeof AuthenticatedFarmsNewRoute
+  '/farms': typeof AuthenticatedFarmsIndexRoute
+  '/farms/$farmId/crops': typeof AuthenticatedFarmsFarmIdCropsRoute
   '/farms/$farmId/details': typeof AuthenticatedFarmsFarmIdDetailsRoute
+  '/farms/$farmId/disease': typeof AuthenticatedFarmsFarmIdDiseaseRoute
+  '/farms/$farmId/report': typeof AuthenticatedFarmsFarmIdReportRoute
+  '/farms/$farmId/resources': typeof AuthenticatedFarmsFarmIdResourcesRoute
+  '/farms/$farmId/twin': typeof AuthenticatedFarmsFarmIdTwinRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -75,9 +152,18 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth': typeof AuthRoute
   '/help': typeof HelpRoute
+  '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/api/chat': typeof ApiChatRoute
   '/_authenticated/farms/new': typeof AuthenticatedFarmsNewRoute
+  '/_authenticated/farms/': typeof AuthenticatedFarmsIndexRoute
+  '/_authenticated/farms/$farmId/crops': typeof AuthenticatedFarmsFarmIdCropsRoute
   '/_authenticated/farms/$farmId/details': typeof AuthenticatedFarmsFarmIdDetailsRoute
+  '/_authenticated/farms/$farmId/disease': typeof AuthenticatedFarmsFarmIdDiseaseRoute
+  '/_authenticated/farms/$farmId/report': typeof AuthenticatedFarmsFarmIdReportRoute
+  '/_authenticated/farms/$farmId/resources': typeof AuthenticatedFarmsFarmIdResourcesRoute
+  '/_authenticated/farms/$farmId/twin': typeof AuthenticatedFarmsFarmIdTwinRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -85,26 +171,53 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/help'
+    | '/assistant'
+    | '/dashboard'
+    | '/profile'
     | '/api/chat'
     | '/farms/new'
+    | '/farms/'
+    | '/farms/$farmId/crops'
     | '/farms/$farmId/details'
+    | '/farms/$farmId/disease'
+    | '/farms/$farmId/report'
+    | '/farms/$farmId/resources'
+    | '/farms/$farmId/twin'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/help'
+    | '/assistant'
+    | '/dashboard'
+    | '/profile'
     | '/api/chat'
     | '/farms/new'
+    | '/farms'
+    | '/farms/$farmId/crops'
     | '/farms/$farmId/details'
+    | '/farms/$farmId/disease'
+    | '/farms/$farmId/report'
+    | '/farms/$farmId/resources'
+    | '/farms/$farmId/twin'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
     | '/help'
+    | '/_authenticated/assistant'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/profile'
     | '/api/chat'
     | '/_authenticated/farms/new'
+    | '/_authenticated/farms/'
+    | '/_authenticated/farms/$farmId/crops'
     | '/_authenticated/farms/$farmId/details'
+    | '/_authenticated/farms/$farmId/disease'
+    | '/_authenticated/farms/$farmId/report'
+    | '/_authenticated/farms/$farmId/resources'
+    | '/_authenticated/farms/$farmId/twin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +258,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/assistant': {
+      id: '/_authenticated/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AuthenticatedAssistantRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -152,11 +286,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/farms/': {
+      id: '/_authenticated/farms/'
+      path: '/farms'
+      fullPath: '/farms/'
+      preLoaderRoute: typeof AuthenticatedFarmsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/farms/new': {
       id: '/_authenticated/farms/new'
       path: '/farms/new'
       fullPath: '/farms/new'
       preLoaderRoute: typeof AuthenticatedFarmsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/farms/$farmId/crops': {
+      id: '/_authenticated/farms/$farmId/crops'
+      path: '/farms/$farmId/crops'
+      fullPath: '/farms/$farmId/crops'
+      preLoaderRoute: typeof AuthenticatedFarmsFarmIdCropsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/farms/$farmId/details': {
@@ -166,17 +314,64 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFarmsFarmIdDetailsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/farms/$farmId/disease': {
+      id: '/_authenticated/farms/$farmId/disease'
+      path: '/farms/$farmId/disease'
+      fullPath: '/farms/$farmId/disease'
+      preLoaderRoute: typeof AuthenticatedFarmsFarmIdDiseaseRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/farms/$farmId/report': {
+      id: '/_authenticated/farms/$farmId/report'
+      path: '/farms/$farmId/report'
+      fullPath: '/farms/$farmId/report'
+      preLoaderRoute: typeof AuthenticatedFarmsFarmIdReportRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/farms/$farmId/resources': {
+      id: '/_authenticated/farms/$farmId/resources'
+      path: '/farms/$farmId/resources'
+      fullPath: '/farms/$farmId/resources'
+      preLoaderRoute: typeof AuthenticatedFarmsFarmIdResourcesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/farms/$farmId/twin': {
+      id: '/_authenticated/farms/$farmId/twin'
+      path: '/farms/$farmId/twin'
+      fullPath: '/farms/$farmId/twin'
+      preLoaderRoute: typeof AuthenticatedFarmsFarmIdTwinRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedFarmsNewRoute: typeof AuthenticatedFarmsNewRoute
+  AuthenticatedFarmsIndexRoute: typeof AuthenticatedFarmsIndexRoute
+  AuthenticatedFarmsFarmIdCropsRoute: typeof AuthenticatedFarmsFarmIdCropsRoute
   AuthenticatedFarmsFarmIdDetailsRoute: typeof AuthenticatedFarmsFarmIdDetailsRoute
+  AuthenticatedFarmsFarmIdDiseaseRoute: typeof AuthenticatedFarmsFarmIdDiseaseRoute
+  AuthenticatedFarmsFarmIdReportRoute: typeof AuthenticatedFarmsFarmIdReportRoute
+  AuthenticatedFarmsFarmIdResourcesRoute: typeof AuthenticatedFarmsFarmIdResourcesRoute
+  AuthenticatedFarmsFarmIdTwinRoute: typeof AuthenticatedFarmsFarmIdTwinRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedFarmsNewRoute: AuthenticatedFarmsNewRoute,
+  AuthenticatedFarmsIndexRoute: AuthenticatedFarmsIndexRoute,
+  AuthenticatedFarmsFarmIdCropsRoute: AuthenticatedFarmsFarmIdCropsRoute,
   AuthenticatedFarmsFarmIdDetailsRoute: AuthenticatedFarmsFarmIdDetailsRoute,
+  AuthenticatedFarmsFarmIdDiseaseRoute: AuthenticatedFarmsFarmIdDiseaseRoute,
+  AuthenticatedFarmsFarmIdReportRoute: AuthenticatedFarmsFarmIdReportRoute,
+  AuthenticatedFarmsFarmIdResourcesRoute:
+    AuthenticatedFarmsFarmIdResourcesRoute,
+  AuthenticatedFarmsFarmIdTwinRoute: AuthenticatedFarmsFarmIdTwinRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
