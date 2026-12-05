@@ -10,33 +10,109 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedFarmsNewRouteImport } from './routes/_authenticated/farms/new'
+import { Route as AuthenticatedFarmsFarmIdDetailsRouteImport } from './routes/_authenticated/farms/$farmId/details'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedFarmsNewRoute = AuthenticatedFarmsNewRouteImport.update({
+  id: '/farms/new',
+  path: '/farms/new',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedFarmsFarmIdDetailsRoute =
+  AuthenticatedFarmsFarmIdDetailsRouteImport.update({
+    id: '/farms/$farmId/details',
+    path: '/farms/$farmId/details',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/help': typeof HelpRoute
+  '/api/chat': typeof ApiChatRoute
+  '/farms/new': typeof AuthenticatedFarmsNewRoute
+  '/farms/$farmId/details': typeof AuthenticatedFarmsFarmIdDetailsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/help': typeof HelpRoute
+  '/api/chat': typeof ApiChatRoute
+  '/farms/new': typeof AuthenticatedFarmsNewRoute
+  '/farms/$farmId/details': typeof AuthenticatedFarmsFarmIdDetailsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/help': typeof HelpRoute
+  '/api/chat': typeof ApiChatRoute
+  '/_authenticated/farms/new': typeof AuthenticatedFarmsNewRoute
+  '/_authenticated/farms/$farmId/details': typeof AuthenticatedFarmsFarmIdDetailsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/help'
+    | '/api/chat'
+    | '/farms/new'
+    | '/farms/$farmId/details'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/help'
+    | '/api/chat'
+    | '/farms/new'
+    | '/farms/$farmId/details'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/help'
+    | '/api/chat'
+    | '/_authenticated/farms/new'
+    | '/_authenticated/farms/$farmId/details'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  HelpRoute: typeof HelpRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +124,71 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/farms/new': {
+      id: '/_authenticated/farms/new'
+      path: '/farms/new'
+      fullPath: '/farms/new'
+      preLoaderRoute: typeof AuthenticatedFarmsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/farms/$farmId/details': {
+      id: '/_authenticated/farms/$farmId/details'
+      path: '/farms/$farmId/details'
+      fullPath: '/farms/$farmId/details'
+      preLoaderRoute: typeof AuthenticatedFarmsFarmIdDetailsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedFarmsNewRoute: typeof AuthenticatedFarmsNewRoute
+  AuthenticatedFarmsFarmIdDetailsRoute: typeof AuthenticatedFarmsFarmIdDetailsRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedFarmsNewRoute: AuthenticatedFarmsNewRoute,
+  AuthenticatedFarmsFarmIdDetailsRoute: AuthenticatedFarmsFarmIdDetailsRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  AuthRoute: AuthRoute,
+  HelpRoute: HelpRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
